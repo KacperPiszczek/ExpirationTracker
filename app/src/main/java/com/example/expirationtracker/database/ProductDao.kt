@@ -12,6 +12,9 @@ interface ProductDao {
     @Insert
     suspend fun insert(product: Product)
 
+    @Insert
+    suspend fun insertAll(products: List<Product>)
+
     @Update
     suspend fun update(product: Product)
 
@@ -23,4 +26,7 @@ interface ProductDao {
 
     @Query("SELECT * FROM products WHERE id = :id")
     suspend fun getProductById(id: Int): Product?
+
+    @Query("SELECT COUNT(*) FROM products")
+    suspend fun getProductCount(): Int
 }

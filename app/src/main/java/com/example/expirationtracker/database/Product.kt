@@ -16,4 +16,22 @@ data class Product(
     val unit: String?,
     val state: ProductState,
     val image: ByteArray?
-)
+){
+    companion object {
+        fun create(
+            name: String,
+            expirationDate: Long,
+            category: ProductCategory
+        ): Product {
+            return Product(
+                name = name,
+                expirationDate = expirationDate,
+                category = category,
+                quantity = null,
+                unit = null,
+                state = ProductState.InPossession,
+                image = null
+            )
+        }
+    }
+}
