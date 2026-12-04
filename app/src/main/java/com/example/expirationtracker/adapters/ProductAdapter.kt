@@ -1,0 +1,65 @@
+package com.example.expirationtracker.adapters
+
+import android.graphics.BitmapFactory
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.expirationtracker.R
+import com.example.expirationtracker.database.Product
+import java.time.Instant
+import java.time.ZoneId
+
+class ProductAdapter(private var products: List<Product>): RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+    fun updateProducts(newProducts: List<Product>) {
+        products = newProducts
+        notifyDataSetChanged()
+    }
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ProductViewHolder {
+
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_product, parent, false)
+
+        return ProductViewHolder(view)
+    }
+    override fun onBindViewHolder(
+        holder: ProductViewHolder,
+        position: Int
+    ) {
+        val product = products[position]
+
+        holder.name.text = product.name
+        holder.category.text = product.category.toString()
+        holder.date.text =  Instant.ofEpochMilli(product.expirationDate)
+            .atZone(ZoneId.systemDefault())
+            .toLocalDate().toString()
+        if (product.quantity != null) {
+            holder.quantity.visibility = View.VISIBLE
+            holder.quantity.text = "${product.quantity} ${product.unit}"
+        } else {
+            holder.quantity.visibility = View.GONE
+        }
+        product.image?.let {
+            holder.photo.setImageBitmap(BitmapFactory.decodeByteArray(product.image, 0, product.image.size))
+        } ?: run {
+            holder.photo.setImageResource(R.drawable.no_product_image)
+        }
+    }
+    override fun getItemCount(): Int{
+        return products.size
+    }
+    class ProductViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+
+        val name: TextView = itemView.findViewById(R.id.Name)
+        val category: TextView = itemView.findViewById(R.id.Category)
+        val date: TextView = itemView.findViewById(R.id.Date)
+        val quantity: TextView = itemView.findViewById(R.id.Quantity)
+        val photo: ImageView = itemView.findViewById(R.id.Photo)
+
+    }
+}

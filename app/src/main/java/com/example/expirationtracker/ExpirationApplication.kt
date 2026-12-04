@@ -2,11 +2,8 @@ package com.example.expirationtracker
 
 import android.app.Application
 import androidx.room.Room
-import com.example.expirationtracker.data.SampleDataInitializer
 import com.example.expirationtracker.database.AppDatabase
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+
 
 class ExpirationApplication : Application() {
 
@@ -21,9 +18,5 @@ class ExpirationApplication : Application() {
             AppDatabase::class.java,
             "expiration_database"
         ).build()
-
-        CoroutineScope(Dispatchers.IO).launch {
-            SampleDataInitializer(database).initialize()
-        }
     }
 }
