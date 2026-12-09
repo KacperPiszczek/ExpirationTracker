@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -35,6 +36,8 @@ class MainActivity : AppCompatActivity() {
     private var selectedCategory = "All categories"
     private var selectedStatus = "All statuses"
 
+    private lateinit var addProductButton: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -42,6 +45,7 @@ class MainActivity : AppCompatActivity() {
 
         val categorySpinner = findViewById<Spinner>(R.id.CategoryFilter)
         val statusSpinner = findViewById<Spinner>(R.id.StateFilter)
+        addProductButton = findViewById(R.id.add_product_button)
 
         val categories = listOf("All categories", "Food", "Medicine", "Cosmetics")
         val statuses = listOf("All statuses", "Valid", "Expired")
@@ -156,7 +160,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
         recyclerView.adapter = productAdapter
-
+        addProductButton.setOnClickListener {
+            val intent = Intent(this, AddEditProductActivity::class.java)
+            editProductLauncher.launch(intent)
+        }
         lifecycleScope.launch {
             val products = withContext(Dispatchers.IO) {
                 SampleDataInitializer(database).initialize()
@@ -169,12 +176,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateFilteredProducts() {
-
         val today = LocalDate.now()
 
         val filteredProducts = allProducts
             .filter { product ->
-
                 val categoryMatches =
                     selectedCategory == "All categories" ||
                             product.category.name == selectedCategory.uppercase()
