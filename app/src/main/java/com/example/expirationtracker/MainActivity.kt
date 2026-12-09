@@ -1,6 +1,8 @@
 package com.example.expirationtracker
 
 import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import androidx.activity.enableEdgeToEdge
@@ -12,13 +14,22 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.expirationtracker.adapters.ProductAdapter
 import com.example.expirationtracker.data.SampleDataInitializer
+import com.example.expirationtracker.database.Product
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var productAdapter: ProductAdapter
+
+    private var allProducts: List<Product> = emptyList()
+
+    private var selectedCategory = "All categories"
+    private var selectedStatus = "All statuses"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +66,38 @@ class MainActivity : AppCompatActivity() {
 
         statusSpinner.adapter = statusAdapter
 
+        categorySpinner.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    selectedCategory = categories[position]
+                    updateFilteredProducts()
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
+            }
+
+        statusSpinner.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    selectedStatus = statuses[position]
+                    updateFilteredProducts()
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
+            }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -76,7 +119,36 @@ class MainActivity : AppCompatActivity() {
                 database.productDao().getAllProducts()
             }
 
-            productAdapter.updateProducts(products)
+            allProducts = products
+            updateFilteredProducts()
         }
+    }
+
+    private fun updateFilteredProducts() {
+
+        val today = LocalDate.now()
+
+        val filteredProducts = allProducts
+            .filter { product ->
+
+                val categoryMatches =
+                    selectedCategory == "All categories" ||
+                            product.category.name == selectedCategory.uppercase()
+
+                val expirationDate = Instant.ofEpochMilli(product.expirationDate)
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate()
+
+                val statusMatches = when (selectedStatus) {
+                    "Valid" -> !expirationDate.isBefore(today)
+                    "Expired" -> expirationDate.isBefore(today)
+                    else -> true
+                }
+
+                categoryMatches && statusMatches
+            }
+            .sortedBy { it.expirationDate }
+
+        productAdapter.updateProducts(filteredProducts)
     }
 }
