@@ -12,7 +12,8 @@ import com.example.expirationtracker.database.Product
 import java.time.Instant
 import java.time.ZoneId
 
-class ProductAdapter(private var products: List<Product>): RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+class ProductAdapter(private var products: List<Product>,
+                     private val onProductClick: (Product) -> Unit): RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
     fun updateProducts(newProducts: List<Product>) {
         products = newProducts
         notifyDataSetChanged()
@@ -48,6 +49,14 @@ class ProductAdapter(private var products: List<Product>): RecyclerView.Adapter<
             holder.photo.setImageBitmap(BitmapFactory.decodeByteArray(product.image, 0, product.image.size))
         } ?: run {
             holder.photo.setImageResource(R.drawable.no_product_image)
+        }
+
+        holder.itemView.setOnClickListener {
+            val position = holder.bindingAdapterPosition
+
+            if (position != RecyclerView.NO_POSITION) {
+                onProductClick(products[position])
+            }
         }
     }
     override fun getItemCount(): Int{
