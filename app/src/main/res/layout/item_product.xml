@@ -48,4 +48,13 @@
         android:text="TextView"
         app:layout_constraintStart_toEndOf="@id/Photo"
         app:layout_constraintTop_toBottomOf="@id/Date" />
+
+    <TextView
+        android:id="@+id/Status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        app:layout_constraintBottom_toBottomOf="@+id/Date"
+        app:layout_constraintStart_toEndOf="@+id/Date"
+        app:layout_constraintTop_toTopOf="@+id/Date" />
 </androidx.constraintlayout.widget.ConstraintLayout>

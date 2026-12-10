@@ -9,7 +9,9 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.expirationtracker.R
 import com.example.expirationtracker.database.Product
+import com.example.expirationtracker.models.ProductState
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 class ProductAdapter(private var products: List<Product>,
@@ -52,6 +54,22 @@ class ProductAdapter(private var products: List<Product>,
             holder.photo.setImageResource(R.drawable.no_product_image)
         }
 
+        if (product.state == ProductState.ThrownAway) {
+            holder.state.text = "Thrown away"
+            holder.state.visibility = View.VISIBLE
+        } else {
+            val expirationDate = Instant.ofEpochMilli(product.expirationDate)
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate()
+
+            if (expirationDate.isBefore(LocalDate.now())) {
+                holder.state.text = "Expired – not thrown away"
+                holder.state.visibility = View.VISIBLE
+            } else {
+                holder.state.visibility = View.GONE
+            }
+        }
+
         holder.itemView.setOnClickListener {
             val position = holder.bindingAdapterPosition
 
@@ -80,6 +98,8 @@ class ProductAdapter(private var products: List<Product>,
         val date: TextView = itemView.findViewById(R.id.Date)
         val quantity: TextView = itemView.findViewById(R.id.Quantity)
         val photo: ImageView = itemView.findViewById(R.id.Photo)
+
+        val state: TextView = itemView.findViewById(R.id.Status)
 
     }
 }
