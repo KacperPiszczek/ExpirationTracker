@@ -13,7 +13,8 @@ import java.time.Instant
 import java.time.ZoneId
 
 class ProductAdapter(private var products: List<Product>,
-                     private val onProductClick: (Product) -> Unit): RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+                     private val onProductClick: (Product) -> Unit,
+                     private val onProductLongClick: (Product) -> Unit): RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
     fun updateProducts(newProducts: List<Product>) {
         products = newProducts
         notifyDataSetChanged()
@@ -57,6 +58,16 @@ class ProductAdapter(private var products: List<Product>,
             if (position != RecyclerView.NO_POSITION) {
                 onProductClick(products[position])
             }
+        }
+
+        holder.itemView.setOnLongClickListener {
+            val position = holder.bindingAdapterPosition
+
+            if (position != RecyclerView.NO_POSITION) {
+                onProductLongClick(products[position])
+            }
+
+            true
         }
     }
     override fun getItemCount(): Int{

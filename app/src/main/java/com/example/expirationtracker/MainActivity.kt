@@ -10,6 +10,7 @@ import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -133,37 +134,48 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        productAdapter = ProductAdapter(emptyList()) { product ->
+        productAdapter = ProductAdapter(
+            emptyList(),
 
-            val expirationDate = Instant.ofEpochMilli(product.expirationDate)
-                .atZone(ZoneId.systemDefault())
-                .toLocalDate()
+            onProductClick = { product ->
+                val expirationDate = Instant.ofEpochMilli(product.expirationDate)
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate()
 
-            if (expirationDate.isBefore(LocalDate.now())) {
-                Toast.makeText(
-                    this,
-                    "Expired products cannot be edited",
-                    Toast.LENGTH_SHORT
-                ).show()
+                if (expirationDate.isBefore(LocalDate.now())) {
+                    Toast.makeText(
+                        this,
+                        "Expired products cannot be edited",
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-            } else if (product.state != ProductState.InPossession) {
-                Toast.makeText(
-                    this,
-                    "Discarded products cannot be edited",
-                    Toast.LENGTH_SHORT
-                ).show()
+                } else if (product.state != ProductState.InPossession) {
+                    Toast.makeText(
+                        this,
+                        "Discarded products cannot be edited",
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-            } else {
-                val intent = Intent(this, AddEditProductActivity::class.java)
-                intent.putExtra("product_id", product.id)
-                editProductLauncher.launch(intent)
+                } else {
+                    val intent = Intent(this, AddEditProductActivity::class.java)
+                    intent.putExtra("product_id", product.id)
+                    editProductLauncher.launch(intent)
+                }
+            },
+
+            onProductLongClick = { product ->
+                handleProductLongPress(product)
             }
-        }
+        )
+
+// Everything below is outside the ProductAdapter constructor
         recyclerView.adapter = productAdapter
+
         addProductButton.setOnClickListener {
             val intent = Intent(this, AddEditProductActivity::class.java)
             editProductLauncher.launch(intent)
         }
+
         lifecycleScope.launch {
             val products = withContext(Dispatchers.IO) {
                 SampleDataInitializer(database).initialize()
@@ -173,6 +185,61 @@ class MainActivity : AppCompatActivity() {
             allProducts = products
             updateFilteredProducts()
         }
+    }
+    private fun handleProductLongPress(product: Product) {
+        val expirationDate = Instant.ofEpochMilli(product.expirationDate)
+            .atZone(ZoneId.systemDefault())
+            .toLocalDate()
+
+        val isExpired = expirationDate.isBefore(LocalDate.now())
+
+        if (product.state == ProductState.ThrownAway) {
+            Toast.makeText(this, "Product was already thrown away", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val title: String
+        val message: String
+        val positiveButton: String
+
+        if (isExpired) {
+            title = "Mark as thrown away?"
+            message = "Do you want to mark ${product.name} as thrown away?"
+            positiveButton = "Mark as thrown away"
+        } else {
+            title = "Delete product?"
+            message = "Do you want to permanently delete ${product.name}?"
+            positiveButton = "Delete"
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(positiveButton) { _, _ ->
+
+                lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        val dao = (application as ExpirationApplication)
+                            .database.productDao()
+
+                        if (isExpired) {
+                            dao.update(product.copy(state = ProductState.ThrownAway))
+                        } else {
+                            dao.delete(product)
+                        }
+                    }
+
+                    allProducts = withContext(Dispatchers.IO) {
+                        (application as ExpirationApplication)
+                            .database.productDao()
+                            .getAllProducts()
+                    }
+
+                    updateFilteredProducts()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     private fun updateFilteredProducts() {
