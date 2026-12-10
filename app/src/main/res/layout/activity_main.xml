@@ -31,7 +31,7 @@
         app:layout_constraintBottom_toTopOf="@id/add_product_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/CategoryFilter" />
+        app:layout_constraintTop_toBottomOf="@+id/textProductCount" />
 
     <Button
         android:id="@+id/add_product_button"
@@ -42,5 +42,15 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ProductList" />
+
+    <TextView
+        android:id="@+id/textProductCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        app:layout_constraintBottom_toTopOf="@id/ProductList"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/CategoryFilter" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

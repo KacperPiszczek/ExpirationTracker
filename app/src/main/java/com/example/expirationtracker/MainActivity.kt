@@ -7,6 +7,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -34,6 +35,8 @@ class MainActivity : AppCompatActivity() {
 
     private var allProducts: List<Product> = emptyList()
 
+    private lateinit var productCountText: TextView
+
     private var selectedCategory = "All categories"
     private var selectedStatus = "All statuses"
 
@@ -47,6 +50,7 @@ class MainActivity : AppCompatActivity() {
         val categorySpinner = findViewById<Spinner>(R.id.CategoryFilter)
         val statusSpinner = findViewById<Spinner>(R.id.StateFilter)
         addProductButton = findViewById(R.id.add_product_button)
+        productCountText = findViewById(R.id.textProductCount)
 
         val categories = listOf("All categories", "Food", "Medicine", "Cosmetics")
         val statuses = listOf("All statuses", "Valid", "Expired")
@@ -266,5 +270,7 @@ class MainActivity : AppCompatActivity() {
             .sortedBy { it.expirationDate }
 
         productAdapter.updateProducts(filteredProducts)
+        val count = filteredProducts.size
+        productCountText.text = "Products: $count"
     }
 }
