@@ -5,17 +5,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -33,11 +29,8 @@ import java.time.ZoneId
 class MainActivity : AppCompatActivity() {
 
     private lateinit var productAdapter: ProductAdapter
-
     private var allProducts: List<Product> = emptyList()
-
     private lateinit var productCountText: TextView
-
     private var selectedCategory = ""
     private var selectedStatus = ""
 
@@ -45,7 +38,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
         val categorySpinner = findViewById<Spinner>(R.id.CategoryFilter)
@@ -59,12 +51,16 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.category_medicine),
             getString(R.string.category_cosmetics)
         )
+
         val statuses = listOf(
             getString(R.string.all_statuses),
             getString(R.string.status_valid),
             getString(R.string.status_expired),)
+
         selectedCategory = categories[0]
+
         selectedStatus = statuses[0]
+
         val categoryAdapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
@@ -120,12 +116,6 @@ class MainActivity : AppCompatActivity() {
 
                 override fun onNothingSelected(parent: AdapterView<*>?) {}
             }
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
 
         val recyclerView = findViewById<RecyclerView>(R.id.ProductList)
 
@@ -212,7 +202,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         val title: String
+
         val message: String
+
         val positiveButton: String
 
         if (isExpired) {
@@ -256,6 +248,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateFilteredProducts() {
+
         val today = LocalDate.now()
 
         val filteredProducts = allProducts
@@ -279,7 +272,9 @@ class MainActivity : AppCompatActivity() {
             .sortedBy { it.expirationDate }
 
         productAdapter.updateProducts(filteredProducts)
+
         val count = filteredProducts.size
+
         productCountText.text = getString(R.string.product_count,count)
     }
 }

@@ -44,6 +44,7 @@ class AddEditProductActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.add_edit_product_activity)
+
         nameInput = findViewById(R.id.Name_input_part)
         categorySpinner = findViewById(R.id.spinner_Category)
         dateButton = findViewById(R.id.button_Date)
@@ -53,8 +54,8 @@ class AddEditProductActivity : AppCompatActivity() {
         cancelButton = findViewById(R.id.button_Cancel)
         finishButton = findViewById(R.id.button_Finish)
 
-        val categories = ProductCategory.entries.map {
-            it.name.lowercase().replaceFirstChar { char -> char.uppercase() }
+        val categories = ProductCategory.entries.map { category ->
+            category.name.lowercase().replaceFirstChar { char -> char.uppercase() }
         }
 
         val categoryAdapter = ArrayAdapter(
@@ -100,7 +101,9 @@ class AddEditProductActivity : AppCompatActivity() {
                         .getProductById(productId)
                 }
 
-                editingProduct?.let { product ->
+                val product = editingProduct
+
+                if (product != null) {
                     populateForm(product)
                 }
             }
@@ -184,6 +187,7 @@ class AddEditProductActivity : AppCompatActivity() {
 
             datePicker.show()
         }
+
         cancelButton.setOnClickListener {
             finish()
         }
@@ -213,11 +217,12 @@ class AddEditProductActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val category = ProductCategory.values()[categorySpinner.selectedItemPosition]
+            val category = ProductCategory.entries[categorySpinner.selectedItemPosition]
 
             val quantityText = quantityInput.text.toString().trim()
 
             val quantity: Float?
+
             val unit: String?
 
             if (quantityText.isEmpty()) {
@@ -329,6 +334,7 @@ class AddEditProductActivity : AppCompatActivity() {
         )
 
         val width = (bitmap.width * scale).toInt()
+
         val height = (bitmap.height * scale).toInt()
 
         return Bitmap.createScaledBitmap(bitmap, width, height, true)

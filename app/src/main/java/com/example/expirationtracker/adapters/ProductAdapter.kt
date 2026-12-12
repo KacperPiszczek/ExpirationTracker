@@ -42,6 +42,7 @@ class ProductAdapter(private var products: List<Product>,
         holder.date.text =  Instant.ofEpochMilli(product.expirationDate)
             .atZone(ZoneId.systemDefault())
             .toLocalDate().toString()
+
         if (product.quantity != null) {
             holder.quantity.visibility = View.VISIBLE
             holder.quantity.text = holder.itemView.context.getString(
@@ -52,9 +53,16 @@ class ProductAdapter(private var products: List<Product>,
         } else {
             holder.quantity.visibility = View.GONE
         }
-        product.image?.let {
-            holder.photo.setImageBitmap(BitmapFactory.decodeByteArray(product.image, 0, product.image.size))
-        } ?: run {
+
+        if (product.image != null) {
+            holder.photo.setImageBitmap(
+                BitmapFactory.decodeByteArray(
+                    product.image,
+                    0,
+                    product.image.size
+                )
+            )
+        } else {
             holder.photo.setImageResource(R.drawable.no_product_image)
         }
 
@@ -98,6 +106,7 @@ class ProductAdapter(private var products: List<Product>,
     class ProductViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         val name: TextView = itemView.findViewById(R.id.Name)
+
         val category: TextView = itemView.findViewById(R.id.Category)
         val date: TextView = itemView.findViewById(R.id.Date)
         val quantity: TextView = itemView.findViewById(R.id.Quantity)
