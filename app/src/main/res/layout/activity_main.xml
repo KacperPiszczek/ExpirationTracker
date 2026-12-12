@@ -5,7 +5,31 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:background="@color/screen_background">
+
+    <ImageView
+        android:id="@+id/imageViewLogo"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_expiration_logo"
+        android:contentDescription="@string/app_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_margin="12dp" />
+
+    <TextView
+        android:id="@+id/textAppTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        app:layout_constraintStart_toEndOf="@id/imageViewLogo"
+        app:layout_constraintTop_toTopOf="@id/imageViewLogo"
+        app:layout_constraintBottom_toBottomOf="@id/imageViewLogo"
+        android:layout_marginStart="10dp" />
 
     <Spinner
         android:id="@+id/CategoryFilter"
@@ -14,7 +38,7 @@
         app:layout_constraintEnd_toStartOf="@id/StateFilter"
         app:layout_constraintHorizontal_weight="1"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/imageViewLogo" />
 
     <Spinner
         android:id="@+id/StateFilter"
@@ -22,7 +46,7 @@
         android:layout_height="48dp"
         app:layout_constraintHorizontal_weight="1"
         app:layout_constraintStart_toEndOf="@id/CategoryFilter"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/imageViewLogo" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/ProductList"
@@ -33,11 +57,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textProductCount" />
 
-    <Button
+    <ImageButton
         android:id="@+id/add_product_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/add_product"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="12dp"
+        android:background="@drawable/add_button_background"
+        android:contentDescription="@string/add_product"
+        android:padding="12dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_add"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
