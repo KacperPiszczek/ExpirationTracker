@@ -23,7 +23,7 @@
                 android:id="@+id/textView_Name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Name" />
+                android:text="@string/word_name" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/Name_input"
@@ -34,7 +34,7 @@
                     android:id="@+id/Name_input_part"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="hint"
+                    android:hint="@string/word_hint"
                     android:inputType="textCapSentences" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -42,7 +42,7 @@
                 android:id="@+id/textView_Category"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Category" />
+                android:text="@string/category" />
 
             <Spinner
                 android:id="@+id/spinner_Category"
@@ -53,19 +53,19 @@
                 android:id="@+id/textView_Date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Date" />
+                android:text="@string/word_date" />
 
             <Button
                 android:id="@+id/button_Date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Set" />
+                android:text="@string/word_set" />
 
             <TextView
                 android:id="@+id/textView_Quantity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Quantity (optional)" />
+                android:text="@string/word_quantity" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/Quantity_input"
@@ -76,7 +76,7 @@
                     android:id="@+id/Quantity_input_part"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="hint"
+                    android:hint="@string/word_hint"
                     android:inputType="numberDecimal" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -89,14 +89,14 @@
                 android:id="@+id/textView_Image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Photo (optional)" />
+                android:text="@string/word_photo" />
 
             <ImageView
                 android:id="@+id/imageView_Photo"
                 android:layout_width="160dp"
                 android:layout_height="160dp"
                 android:clickable="true"
-                android:contentDescription="choose_product_photo"
+                android:contentDescription="@string/word_choose_photo"
                 app:srcCompat="@drawable/no_product_image" />
         </LinearLayout>
     </ScrollView>
@@ -105,7 +105,7 @@
         android:id="@+id/button_Cancel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Cancel"
+        android:text="@string/cancel"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/button_Finish"
         app:layout_constraintStart_toStartOf="parent"
@@ -115,7 +115,7 @@
         android:id="@+id/button_Finish"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Finish"
+        android:text="@string/finish"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/button_Cancel"

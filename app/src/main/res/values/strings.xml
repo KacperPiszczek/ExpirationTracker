@@ -12,6 +12,14 @@
     <string name="status_expired">Expired</string>
     <string name="thrown_away">Thrown away</string>
     <string name="expired_not_thrown_away">Expired - not thrown away</string>
+    <string name="word_name">Name</string>
+    <string name="word_hint">Input here</string>
+    <string name="word_date">Date</string>
+    <string name="word_set">Set</string>
+    <string name="word_quantity">Quantity (optional)</string>
+    <string name="word_photo">Photo (optional)</string>
+    <string name="word_choose_photo">choose_product_photo</string>
+
 
     <string name="product_name">Product name</string>
     <string name="expiration_date">Expiration date</string>
@@ -26,6 +34,7 @@
     <string name="choose_product_photo">Choose product photo</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
+    <string name="finish">Finish</string>
     <string name="product_quantity">%1$s %2$s</string>
 
     <string name="product_name_required">Product name is required</string>
