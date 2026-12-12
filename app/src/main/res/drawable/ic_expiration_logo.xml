@@ -7,18 +7,14 @@
 
     <path
         android:fillColor="@color/primary_green"
-        android:pathData="M10,4 L38,4 Q44,4 44,10 L44,38 Q44,44 38,44 L10,44 Q4,44 4,38 L4,10 Q4,4 10,4 Z" />
+        android:pathData="M10,5 L40,5 Q45,5 45,10 L45,40 Q45,45 40,45 L10,45 Q5,45 5,40 L5,10 Q5,5 10,5 Z" />
 
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M13,14 L35,14 L35,35 L13,35 Z" />
+        android:pathData="M15,15 L35,15 L35,35 L15,35 Z" />
 
     <path
         android:fillColor="@color/primary_green_dark"
-        android:pathData="M13,14 L35,14 L35,19 L13,19 Z" />
-
-    <path
-        android:fillColor="@color/primary_green"
-        android:pathData="M18,26 L20,24 L24,28 L31,21 L33,23 L24,32 Z" />
+        android:pathData="M15,15 L35,15 L35,20 L15,20 Z" />
 
 </vector>

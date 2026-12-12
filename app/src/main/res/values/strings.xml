@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">ExpirationTracker</string>
-
     <string name="add_product">Add product</string>
     <string name="product_count">Products: %1$d</string>
     <string name="all_categories">All categories</string>
@@ -19,11 +18,6 @@
     <string name="word_quantity">Quantity (optional)</string>
     <string name="word_photo">Photo (optional)</string>
     <string name="word_choose_photo">choose_product_photo</string>
-
-
-    <string name="product_name">Product name</string>
-    <string name="expiration_date">Expiration date</string>
-    <string name="quantity">Quantity</string>
     <string name="category">Category</string>
     <string name="select_unit">Select unit</string>
     <string name="pieces">Pieces</string>
@@ -31,18 +25,14 @@
     <string name="kilograms">Kilograms</string>
     <string name="millilitres">Millilitres</string>
     <string name="litres">Litres</string>
-    <string name="choose_product_photo">Choose product photo</string>
-    <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="finish">Finish</string>
     <string name="product_quantity">%1$s %2$s</string>
-
     <string name="product_name_required">Product name is required</string>
     <string name="select_expiration_date">Select an expiration date</string>
     <string name="past_expiration_date">Expiration date cannot be in the past</string>
     <string name="invalid_quantity">Enter a valid positive number</string>
     <string name="select_quantity_unit">Select a quantity unit</string>
-
     <string name="expired_cannot_edit">Expired products cannot be edited</string>
     <string name="discarded_cannot_edit">Discarded products cannot be edited</string>
     <string name="already_thrown_away">Product was already thrown away</string>
