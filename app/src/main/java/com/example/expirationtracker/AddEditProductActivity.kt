@@ -70,12 +70,12 @@ class AddEditProductActivity : AppCompatActivity() {
         categorySpinner.adapter = categoryAdapter
 
         val units = listOf(
-            "Select unit",
-            "Pieces",
-            "Grams",
-            "Kilograms",
-            "Millilitres",
-            "Litres"
+            getString(R.string.select_unit),
+            getString(R.string.pieces),
+            getString(R.string.grams),
+            getString(R.string.kilograms),
+            getString(R.string.millilitres),
+            getString(R.string.litres)
         )
 
         val unitAdapter = ArrayAdapter(
@@ -193,14 +193,14 @@ class AddEditProductActivity : AppCompatActivity() {
             val name = nameInput.text.toString().trim()
 
             if (name.isEmpty()) {
-                nameInput.error = "Product name is required"
+                nameInput.error =  getString(R.string.product_name_required)
                 return@setOnClickListener
             }
 
             val expirationDate = selectedExpirationDate
 
             if (expirationDate == null) {
-                Toast.makeText(this, "Select an expiration date", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.select_expiration_date), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -209,7 +209,7 @@ class AddEditProductActivity : AppCompatActivity() {
                 .toLocalDate()
 
             if (selectedDate.isBefore(LocalDate.now())) {
-                Toast.makeText(this, "Expiration date cannot be in the past", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.past_expiration_date), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -227,12 +227,12 @@ class AddEditProductActivity : AppCompatActivity() {
                 quantity = quantityText.toFloatOrNull()
 
                 if (quantity == null || quantity <= 0f) {
-                    quantityInput.error = "Enter a valid positive number"
+                    quantityInput.error = getString(R.string.invalid_quantity)
                     return@setOnClickListener
                 }
 
                 if (unitSpinner.selectedItemPosition == 0) {
-                    Toast.makeText(this, "Select a quantity unit", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.select_quantity_unit), Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
 
@@ -268,7 +268,7 @@ class AddEditProductActivity : AppCompatActivity() {
                 } catch (e: Exception) {
                     Toast.makeText(
                         this@AddEditProductActivity,
-                        "Failed to save product: ${e.message}",
+                        getString(R.string.save_failed,e.message),
                         Toast.LENGTH_LONG
                     ).show()
                 }

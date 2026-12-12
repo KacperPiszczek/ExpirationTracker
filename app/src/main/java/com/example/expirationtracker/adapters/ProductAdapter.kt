@@ -44,7 +44,11 @@ class ProductAdapter(private var products: List<Product>,
             .toLocalDate().toString()
         if (product.quantity != null) {
             holder.quantity.visibility = View.VISIBLE
-            holder.quantity.text = "${product.quantity} ${product.unit}"
+            holder.quantity.text = holder.itemView.context.getString(
+                R.string.product_quantity,
+                product.quantity.toString(),
+                product.unit
+            )
         } else {
             holder.quantity.visibility = View.GONE
         }
@@ -55,7 +59,7 @@ class ProductAdapter(private var products: List<Product>,
         }
 
         if (product.state == ProductState.ThrownAway) {
-            holder.state.text = "Thrown away"
+            holder.state.text = holder.itemView.context.getString(R.string.thrown_away)
             holder.state.visibility = View.VISIBLE
         } else {
             val expirationDate = Instant.ofEpochMilli(product.expirationDate)
@@ -63,7 +67,7 @@ class ProductAdapter(private var products: List<Product>,
                 .toLocalDate()
 
             if (expirationDate.isBefore(LocalDate.now())) {
-                holder.state.text = "Expired – not thrown away"
+                holder.state.text = holder.itemView.context.getString(R.string.expired_not_thrown_away)
                 holder.state.visibility = View.VISIBLE
             } else {
                 holder.state.visibility = View.GONE

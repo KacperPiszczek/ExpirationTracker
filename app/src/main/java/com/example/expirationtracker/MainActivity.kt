@@ -37,8 +37,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var productCountText: TextView
 
-    private var selectedCategory = "All categories"
-    private var selectedStatus = "All statuses"
+    private var selectedCategory = ""
+    private var selectedStatus = ""
 
     private lateinit var addProductButton: Button
 
@@ -52,9 +52,18 @@ class MainActivity : AppCompatActivity() {
         addProductButton = findViewById(R.id.add_product_button)
         productCountText = findViewById(R.id.textProductCount)
 
-        val categories = listOf("All categories", "Food", "Medicine", "Cosmetics")
-        val statuses = listOf("All statuses", "Valid", "Expired")
-
+        val categories = listOf(
+            getString(R.string.all_categories),
+            getString(R.string.category_food),
+            getString(R.string.category_medicine),
+            getString(R.string.category_cosmetics)
+        )
+        val statuses = listOf(
+            getString(R.string.all_statuses),
+            getString(R.string.status_valid),
+            getString(R.string.status_expired),)
+        selectedCategory = categories[0]
+        selectedStatus = statuses[0]
         val categoryAdapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
@@ -149,14 +158,14 @@ class MainActivity : AppCompatActivity() {
                 if (expirationDate.isBefore(LocalDate.now())) {
                     Toast.makeText(
                         this,
-                        "Expired products cannot be edited",
+                        getString(R.string.expired_cannot_edit),
                         Toast.LENGTH_SHORT
                     ).show()
 
                 } else if (product.state != ProductState.InPossession) {
                     Toast.makeText(
                         this,
-                        "Discarded products cannot be edited",
+                        getString(R.string.discarded_cannot_edit),
                         Toast.LENGTH_SHORT
                     ).show()
 
@@ -172,7 +181,6 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
-// Everything below is outside the ProductAdapter constructor
         recyclerView.adapter = productAdapter
 
         addProductButton.setOnClickListener {
@@ -198,7 +206,7 @@ class MainActivity : AppCompatActivity() {
         val isExpired = expirationDate.isBefore(LocalDate.now())
 
         if (product.state == ProductState.ThrownAway) {
-            Toast.makeText(this, "Product was already thrown away", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.already_thrown_away), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -207,13 +215,13 @@ class MainActivity : AppCompatActivity() {
         val positiveButton: String
 
         if (isExpired) {
-            title = "Mark as thrown away?"
-            message = "Do you want to mark ${product.name} as thrown away?"
-            positiveButton = "Mark as thrown away"
+            title = getString(R.string.mark_thrown_away_title)
+            message = getString(R.string.mark_thrown_away_message, product.name)
+            positiveButton = getString(R.string.mark_as_thrown_away)
         } else {
-            title = "Delete product?"
-            message = "Do you want to permanently delete ${product.name}?"
-            positiveButton = "Delete"
+            title = getString(R.string.delete_product_title)
+            message = getString(R.string.delete_product_message,product.name)
+            positiveButton = getString(R.string.delete)
         }
 
         AlertDialog.Builder(this)
@@ -242,7 +250,7 @@ class MainActivity : AppCompatActivity() {
                     updateFilteredProducts()
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.cancel), null)
             .show()
     }
 
@@ -252,7 +260,7 @@ class MainActivity : AppCompatActivity() {
         val filteredProducts = allProducts
             .filter { product ->
                 val categoryMatches =
-                    selectedCategory == "All categories" ||
+                    selectedCategory == getString(R.string.all_categories) ||
                             product.category.name == selectedCategory.uppercase()
 
                 val expirationDate = Instant.ofEpochMilli(product.expirationDate)
@@ -260,8 +268,8 @@ class MainActivity : AppCompatActivity() {
                     .toLocalDate()
 
                 val statusMatches = when (selectedStatus) {
-                    "Valid" -> !expirationDate.isBefore(today)
-                    "Expired" -> expirationDate.isBefore(today)
+                    getString(R.string.status_valid) -> !expirationDate.isBefore(today)
+                    getString(R.string.status_expired) -> expirationDate.isBefore(today)
                     else -> true
                 }
 
@@ -271,6 +279,6 @@ class MainActivity : AppCompatActivity() {
 
         productAdapter.updateProducts(filteredProducts)
         val count = filteredProducts.size
-        productCountText.text = "Products: $count"
+        productCountText.text = getString(R.string.product_count,count)
     }
 }

@@ -1,3 +1,47 @@
 <resources>
     <string name="app_name">ExpirationTracker</string>
+
+    <string name="add_product">Add product</string>
+    <string name="product_count">Products: %1$d</string>
+    <string name="all_categories">All categories</string>
+    <string name="all_statuses">All statuses</string>
+    <string name="category_food">Food</string>
+    <string name="category_medicine">Medicine</string>
+    <string name="category_cosmetics">Cosmetics</string>
+    <string name="status_valid">Valid</string>
+    <string name="status_expired">Expired</string>
+    <string name="thrown_away">Thrown away</string>
+    <string name="expired_not_thrown_away">Expired - not thrown away</string>
+
+    <string name="product_name">Product name</string>
+    <string name="expiration_date">Expiration date</string>
+    <string name="quantity">Quantity</string>
+    <string name="category">Category</string>
+    <string name="select_unit">Select unit</string>
+    <string name="pieces">Pieces</string>
+    <string name="grams">Grams</string>
+    <string name="kilograms">Kilograms</string>
+    <string name="millilitres">Millilitres</string>
+    <string name="litres">Litres</string>
+    <string name="choose_product_photo">Choose product photo</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="product_quantity">%1$s %2$s</string>
+
+    <string name="product_name_required">Product name is required</string>
+    <string name="select_expiration_date">Select an expiration date</string>
+    <string name="past_expiration_date">Expiration date cannot be in the past</string>
+    <string name="invalid_quantity">Enter a valid positive number</string>
+    <string name="select_quantity_unit">Select a quantity unit</string>
+
+    <string name="expired_cannot_edit">Expired products cannot be edited</string>
+    <string name="discarded_cannot_edit">Discarded products cannot be edited</string>
+    <string name="already_thrown_away">Product was already thrown away</string>
+    <string name="delete_product_title">Delete product?</string>
+    <string name="delete_product_message">Do you want to permanently delete %1$s?</string>
+    <string name="mark_thrown_away_title">Mark as thrown away?</string>
+    <string name="mark_thrown_away_message">Do you want to mark %1$s as thrown away?</string>
+    <string name="delete">Delete</string>
+    <string name="mark_as_thrown_away">Mark as thrown away</string>
+    <string name="save_failed">Failed to save product: %1$s</string>
 </resources>
